@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-string-pink: #ed3b91;
+  --color-string-blue: #08b8fb;
+  --color-string-navy: #091e42;
+  --color-string-border: #e2e8f0;
+}
+
+@layer base {
+  body {
+    @apply font-sans text-string-navy bg-slate-50;
+  }
+}
+
+.glass-panel {
+  @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-xl;
+}
+
+.string-input {
+  @apply border border-string-border rounded-md px-3 py-2 transition-all duration-200 outline-none;
+}
+
+.string-input:focus {
+  @apply border-2 border-string-blue ring-4 ring-string-blue/20 shadow-[0_0_15px_rgba(8,184,251,0.3)];
+}
+
+.string-button-primary {
+  @apply bg-string-pink text-white font-semibold px-6 py-3 rounded-full hover:scale-105 active:scale-95 transition-all shadow-lg hover:shadow-string-pink/40;
+}
+
+.string-button-secondary {
+  @apply bg-string-blue text-white font-semibold px-6 py-3 rounded-full hover:scale-105 active:scale-95 transition-all shadow-lg hover:shadow-string-blue/40;
+}
+
+.interactive-overlay {
+  @apply absolute pointer-events-auto transition-all duration-300;
+}
+
+.success-green {
+  @apply !bg-transparent !border-[#22c55e] !shadow-[0_0_15px_rgba(34,197,94,0.3)];
+}
+
+.error-red {
+  @apply !bg-transparent !border-[#ef4444] !shadow-[0_0_15px_rgba(239,68,68,0.3)];
+}
+
+.cursor-pencil {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2308b8fb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z'/%3E%3Cpath d='m15 5 4 4'/%3E%3C/svg%3E") 0 22, auto;
+}
+
+/* Smart Fill input — invisible by default, blue underline on focus */
+.fill-input-field:focus {
+  border-bottom: 1px solid #08b8fb !important;
+}
+.fill-input-field::placeholder {
+  color: rgba(8, 184, 251, 0.35);
+  font-style: italic;
+}
+.fill-suggested {
+  border-bottom: 1px dashed rgba(8, 184, 251, 0.35) !important;
+}
+
+/* True/False toggle button — hover turns border blue */
+.tf-btn:hover:not(:disabled) {
+  border-color: #08b8fb !important;
+}
+
+/* Matching correction line fade-in animations */
+@keyframes correctionFadeIn {
+  from { opacity: 0; }
+  to { opacity: 0.7; }
+}
+
+@keyframes missedFadeIn {
+  from { opacity: 0; }
+  to { opacity: 0.4; }
+}
+
+/* ─── Print: Model Answer ─── */
+@media print {
+  /* Hide all UI chrome */
+  .no-print,
+  .print-bg-hide {
+    display: none !important;
+  }
+
+  /* Show the print-only header */
+  .print-header-only {
+    display: block !important;
+  }
+
+  /* Reset page to clean white, force color printing */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    background: white !important;
+  }
+
+  /* Ensure the worksheet image prints */
+  .printing-model-answer img {
+    max-width: 100% !important;
+    height: auto !important;
+    display: block !important;
+  }
+
+  /* Remove glass panel shadows/blur for clean output */
+  .printing-model-answer .glass-panel {
+    background: white !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  /* Root container: no overflow clipping */
+  .printing-model-answer {
+    overflow: visible !important;
+    min-height: auto !important;
+  }
+
+  /* Worksheet image container: fill the page */
+  .printing-model-answer main {
+    padding: 0 !important;
+    overflow: visible !important;
+    flex: none !important;
+  }
+
+  /* Remove rounded corners and shadow from worksheet card */
+  .printing-model-answer main > div {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+
+  /* Inner worksheet wrapper */
+  .printing-model-answer main .shadow-2xl {
+    box-shadow: none !important;
+  }
+
+  /* Ensure SVG lines print with color */
+  svg line {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide anchor dot hit-box, keep visible dot small */
+  .printing-model-answer .z-30[style*="70px"] {
+    width: 14px !important;
+    height: 14px !important;
+  }
+
+  /* Hide interactive overlays that shouldn't print */
+  .printing-model-answer .animate-pulse {
+    animation: none !important;
+  }
+
+  /* Page setup */
+  @page {
+    margin: 10mm;
+  }
+}
