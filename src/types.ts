@@ -28,6 +28,30 @@ export interface StudentConnection {
   targetId?: string;        // anchor ID at end
 }
 
+// One persisted page of a multi-page worksheet. The structure mirrors the
+// per-page editor state cache so save → load can round-trip cleanly.
+// `dimensions` is needed to render the page at the correct aspect ratio
+// before the image has finished loading on the student's device.
+export interface SavedPage {
+  image: string;                       // base64 data URL of the page image
+  dimensions: { width: number; height: number };
+  elements: any[];                     // InteractiveElement[] (kept loose to avoid circular import)
+  matching: MatchingData;
+}
+
+// Worksheet layout payload sent to/from the server. `pages` is optional —
+// when present the worksheet is multi-page; when absent it's a legacy
+// single-page worksheet (back-compat with rows saved before multi-page
+// support landed). `printAnswersAllowed` controls whether students see the
+// "Print with Answers" button on the shared link (defaults to true when
+// missing for back-compat with worksheets saved before this flag landed).
+export interface WorksheetLayoutPayload {
+  elements: any[];
+  matching: MatchingData;
+  pages?: SavedPage[];
+  printAnswersAllowed?: boolean;
+}
+
 // ---- Legacy types (for migration only) ----
 
 interface LegacyMatchingAnchor {

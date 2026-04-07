@@ -14,6 +14,111 @@ export interface WorksheetLayout {
   matching?: import('../types').MatchingData;
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   AI MODE — Generate worksheet questions from uploaded content
+   ═══════════════════════════════════════════════════════════════ */
+
+export interface GeneratedQuestion {
+  type: 'fill_in_the_blank' | 'multiple_choice' | 'true_false';
+  question: string;
+  answer: string;           // correct answer
+  options?: string[];        // for MC: array of choices (including the correct one)
+  mark: number;
+}
+
+export interface AIGenerationConfig {
+  numQuestions: number;
+  totalMarks: number;
+  difficulty: 'easy' | 'medium' | 'hard';
+}
+
+export async function generateQuestionsFromContent(
+  dataUrl: string,
+  config: AIGenerationConfig
+): Promise<GeneratedQuestion[]> {
+  const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY! });
+
+  const mimeTypeMatch = dataUrl.match(/^data:(.*);base64,(.*)$/);
+  const mimeType = mimeTypeMatch ? mimeTypeMatch[1] : "image/jpeg";
+  const base64Data = mimeTypeMatch ? mimeTypeMatch[2] : dataUrl;
+
+  const markPerQuestion = Math.max(1, Math.round(config.totalMarks / config.numQuestions));
+  const remainder = config.totalMarks - (markPerQuestion * config.numQuestions);
+
+  const prompt = `
+    Role: You are an expert educational worksheet generator for the "String Education" platform.
+
+    TASK: Analyze the uploaded document/image, extract its educational content, and generate EXACTLY ${config.numQuestions} interactive questions based on it.
+
+    DIFFICULTY LEVEL: ${config.difficulty.toUpperCase()}
+    - Easy: Basic recall, simple vocabulary, direct fact questions
+    - Medium: Comprehension, application, moderate complexity
+    - Hard: Analysis, inference, challenging multi-step reasoning
+
+    TOTAL MARKS: ${config.totalMarks} (distribute as ${markPerQuestion} marks per question${remainder !== 0 ? `, give the first question ${markPerQuestion + remainder} marks to total exactly ${config.totalMarks}` : ''})
+
+    QUESTION TYPES TO GENERATE (mix them for variety):
+    1. "fill_in_the_blank" — A sentence with a key word removed. "answer" = the correct word.
+    2. "multiple_choice" — A question with exactly 4 options. "answer" = the correct option text. "options" = array of 4 strings including the correct one.
+    3. "true_false" — A statement. "answer" = "true" or "false".
+
+    RULES:
+    - Questions MUST be derived from the actual content in the uploaded file
+    - Each question must be clear, educational, and age-appropriate
+    - For MC, always provide exactly 4 options with one correct answer
+    - Mix question types: roughly 40% fill-in-blank, 40% multiple-choice, 20% true/false
+    - The "question" field should be a complete sentence or question
+    - For fill-in-blank, use "______" in the question where the answer goes
+    - Generate EXACTLY ${config.numQuestions} questions, no more, no less
+  `;
+
+  const response = await ai.models.generateContent({
+    model: GEMINI_MODEL,
+    contents: [
+      {
+        parts: [
+          { text: prompt },
+          {
+            inlineData: {
+              mimeType: mimeType,
+              data: base64Data,
+            },
+          },
+        ],
+      },
+    ],
+    config: {
+      responseMimeType: "application/json",
+      responseSchema: {
+        type: Type.OBJECT,
+        properties: {
+          questions: {
+            type: Type.ARRAY,
+            items: {
+              type: Type.OBJECT,
+              properties: {
+                type: { type: Type.STRING },
+                question: { type: Type.STRING },
+                answer: { type: Type.STRING },
+                options: {
+                  type: Type.ARRAY,
+                  items: { type: Type.STRING },
+                },
+                mark: { type: Type.NUMBER },
+              },
+              required: ["type", "question", "answer", "mark"],
+            },
+          },
+        },
+        required: ["questions"],
+      },
+    },
+  });
+
+  const result = JSON.parse(response.text || '{"questions":[]}');
+  return (result.questions || []) as GeneratedQuestion[];
+}
+
 export async function analyzeWorksheet(dataUrl: string): Promise<WorksheetLayout> {
   const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY! });
   

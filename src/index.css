@@ -1,56 +1,130 @@
 @import "tailwindcss";
 
+/* ═══════════════════════════════════════════════════════════════
+   STRING EDUCATION — Unified Design System
+   ═══════════════════════════════════════════════════════════════ */
+
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* ── Brand Palette ── */
   --color-string-pink: #ed3b91;
   --color-string-blue: #08b8fb;
   --color-string-navy: #091e42;
   --color-string-border: #e2e8f0;
+
+  /* ── Consistent Radius Tokens (16px system) ── */
+  --radius-card: 16px;
+  --radius-button: 16px;
+  --radius-input: 16px;
+  --radius-badge: 10px;
+
+  /* ── Shadow Tokens ── */
+  --shadow-soft: 0 2px 8px rgba(9, 30, 66, 0.04), 0 8px 24px rgba(9, 30, 66, 0.06);
+  --shadow-lifted: 0 8px 24px rgba(9, 30, 66, 0.08), 0 2px 8px rgba(9, 30, 66, 0.04);
+  --shadow-heavy: 0 12px 32px rgba(9, 30, 66, 0.10), 0 4px 12px rgba(9, 30, 66, 0.05);
 }
 
+/* ── Base layer ── */
 @layer base {
   body {
     @apply font-sans text-string-navy bg-slate-50;
   }
+
+  ::selection {
+    background: rgba(8, 184, 251, 0.15);
+    color: #091e42;
+  }
+
+  /* ── Typography Hierarchy ── */
+  h1 { @apply text-2xl font-extrabold tracking-tight; }
+  h2 { @apply text-xl font-bold; }
+  h3 { @apply text-base font-semibold; }
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   REUSABLE COMPONENT CLASSES
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Glassmorphism Container ── */
 .glass-panel {
-  @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-xl;
+  @apply bg-white/70 backdrop-blur-xl border border-white/30;
+  box-shadow: var(--shadow-soft);
+  border-radius: var(--radius-card);
 }
 
+/* ── Inputs — consistent 16px radius ── */
 .string-input {
-  @apply border border-string-border rounded-md px-3 py-2 transition-all duration-200 outline-none;
+  @apply border border-string-border px-4 py-2.5
+    transition-all duration-200 outline-none bg-white/80;
+  border-radius: var(--radius-input);
 }
 
 .string-input:focus {
-  @apply border-2 border-string-blue ring-4 ring-string-blue/20 shadow-[0_0_15px_rgba(8,184,251,0.3)];
+  @apply border-2 border-string-blue ring-4 ring-string-blue/15
+    shadow-[0_0_0_4px_rgba(8,184,251,0.08)];
 }
 
+/* ── Primary Button (Pink) ── */
 .string-button-primary {
-  @apply bg-string-pink text-white font-semibold px-6 py-3 rounded-full hover:scale-105 active:scale-95 transition-all shadow-lg hover:shadow-string-pink/40;
+  @apply bg-string-pink text-white font-semibold px-6 py-3
+    hover:shadow-[0_8px_24px_rgba(237,59,145,0.35)] hover:-translate-y-0.5
+    active:translate-y-0 active:shadow-lg
+    transition-all duration-200 shadow-lg;
+  border-radius: var(--radius-button);
 }
 
+/* ── Secondary Button (Blue) ── */
 .string-button-secondary {
-  @apply bg-string-blue text-white font-semibold px-6 py-3 rounded-full hover:scale-105 active:scale-95 transition-all shadow-lg hover:shadow-string-blue/40;
+  @apply bg-string-blue text-white font-semibold px-6 py-3
+    hover:shadow-[0_8px_24px_rgba(8,184,251,0.35)] hover:-translate-y-0.5
+    active:translate-y-0 active:shadow-lg
+    transition-all duration-200 shadow-lg;
+  border-radius: var(--radius-button);
 }
 
+/* ── Success Button (Green) ── */
+.string-button-success {
+  @apply bg-emerald-500 text-white font-semibold px-6 py-3
+    hover:shadow-[0_8px_24px_rgba(16,185,129,0.35)] hover:-translate-y-0.5
+    active:translate-y-0 active:shadow-lg
+    transition-all duration-200 shadow-lg;
+  border-radius: var(--radius-button);
+}
+
+/* ── Ghost / Subtle Button ── */
+.string-button-ghost {
+  @apply bg-white/60 text-string-navy font-bold
+    hover:bg-white hover:shadow-sm
+    transition-all duration-200;
+  border-radius: var(--radius-button);
+}
+
+/* ── Badge ── */
+.string-badge {
+  @apply px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide;
+  border-radius: var(--radius-badge);
+}
+
+/* ── Interactive Overlay ── */
 .interactive-overlay {
   @apply absolute pointer-events-auto transition-all duration-300;
 }
 
+/* ── Status Colors ── */
 .success-green {
   @apply !bg-transparent !border-[#22c55e] !shadow-[0_0_15px_rgba(34,197,94,0.3)];
 }
-
 .error-red {
   @apply !bg-transparent !border-[#ef4444] !shadow-[0_0_15px_rgba(239,68,68,0.3)];
 }
 
+/* ── Pencil Cursor ── */
 .cursor-pencil {
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2308b8fb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z'/%3E%3Cpath d='m15 5 4 4'/%3E%3C/svg%3E") 0 22, auto;
 }
 
-/* Smart Fill input — invisible by default, blue underline on focus */
+/* ── Smart Fill Input ── */
 .fill-input-field:focus {
   border-bottom: 1px solid #08b8fb !important;
 }
@@ -62,110 +136,1504 @@
   border-bottom: 1px dashed rgba(8, 184, 251, 0.35) !important;
 }
 
-/* True/False toggle button — hover turns border blue */
+/* ── True/False ── */
 .tf-btn:hover:not(:disabled) {
   border-color: #08b8fb !important;
 }
+.tf-hidden-trigger:hover {
+  background: rgba(8, 184, 251, 0.06) !important;
+  border-radius: 4px;
+}
 
-/* Matching correction line fade-in animations */
+/* ── True/False Tiles (AI-generated worksheets) ── */
+.tf-tile {
+  position: relative;
+  outline: none;
+}
+.tf-tile:focus-visible {
+  outline: 2px solid rgba(8, 184, 251, 0.5);
+  outline-offset: 2px;
+}
+.tf-tile-true:hover:not(:disabled) {
+  border-color: #22c55e !important;
+  box-shadow:
+    0 0 0 4px rgba(34, 197, 94, 0.10),
+    0 8px 24px rgba(34, 197, 94, 0.18) !important;
+  transform: translateY(-1px);
+}
+.tf-tile-false:hover:not(:disabled) {
+  border-color: #fb7185 !important;  /* coral */
+  box-shadow:
+    0 0 0 4px rgba(251, 113, 133, 0.10),
+    0 8px 24px rgba(251, 113, 133, 0.20) !important;
+  transform: translateY(-1px);
+}
+.tf-tile:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* ── Matching Animations ── */
 @keyframes correctionFadeIn {
   from { opacity: 0; }
   to { opacity: 0.7; }
 }
-
 @keyframes missedFadeIn {
   from { opacity: 0; }
   to { opacity: 0.4; }
 }
 
-/* ─── Print: Model Answer ─── */
+/* ═══════════════════════════════════════════════════════════════
+   ANIMATED BACKGROUND — floating educational doodles
+   ═══════════════════════════════════════════════════════════════ */
+@keyframes floatUp {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+@keyframes floatDiag {
+  0%   { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translate(80px, -100vh) rotate(-180deg); opacity: 0; }
+}
+@keyframes floatSway {
+  0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 1; }
+  50%  { transform: translateY(-50vh) translateX(30px) rotate(180deg); }
+  90%  { opacity: 1; }
+  100% { transform: translateY(-100vh) translateX(-10px) rotate(360deg); opacity: 0; }
+}
+
+.animated-bg-shape {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.animated-bg-shape:nth-child(3n)   { animation-name: floatUp; }
+.animated-bg-shape:nth-child(3n+1) { animation-name: floatDiag; }
+.animated-bg-shape:nth-child(3n+2) { animation-name: floatSway; }
+.animated-bg-shape {
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* ── Teacher breathing animation ── */
+@keyframes breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-6px) scale(1.01); }
+}
+
+/* ── Sparkle burst on card hover ── */
+@keyframes sparklePop {
+  0%   { transform: scale(0) rotate(0deg); opacity: 1; }
+  50%  { transform: scale(1.2) rotate(180deg); opacity: 0.8; }
+  100% { transform: scale(0) rotate(360deg); opacity: 0; }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   CUSTOM SCROLLBAR
+   ═══════════════════════════════════════════════════════════════ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(9, 30, 66, 0.12);
+  border-radius: 100px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(9, 30, 66, 0.24);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PRINT HEADER — hidden on screen, visible during window.print()
+   Used by both Mode A (Student) and Mode B (Answer Key).
+   ═══════════════════════════════════════════════════════════════ */
+.print-only {
+  display: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PRINT STYLES — A4 portrait, single-page worksheet
+   Strategy:
+     1. ZERO-HEIGHT RESET on html / body / #root
+     2. NEUTRALIZE every ancestor of the print container (kill
+        flex/grid/min-height/100vh stretching)
+     3. COMPACT HEADER (~18mm tall) with position: relative
+     4. CANVAS WRAP keeps position: relative as the absolute
+        containing block, but sizes naturally from the <img>
+     5. ABSOLUTE INTERACTIVE OVERLAYS (T/F tiles, etc.) become
+        static + inline-block so they flow naturally instead of
+        overlapping the underlying canvas image
+     6. page-break-inside: avoid on cards / canvas / header
+   ═══════════════════════════════════════════════════════════════ */
 @media print {
-  /* Hide all UI chrome */
+  /* ── A4 portrait, tight margins. Bottom margin reserved for footer.
+        Page-number margin box (works in Firefox + Chrome 107+). ── */
+  @page {
+    size: A4 portrait;
+    margin: 0.6cm 0.6cm 1.4cm 0.6cm;
+
+    @bottom-center {
+      content: "Page " counter(page);
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 9px;
+      color: #64748b;
+    }
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+     1. ZERO-HEIGHT RESET
+     html, body and #root must collapse to their content height,
+     with no margin/padding/overflow that the screen layout adds.
+     ───────────────────────────────────────────────────────────── */
+  html,
+  body,
+  #root {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+     2. KILL FLEX / GRID ON EVERY ANCESTOR OF THE PRINT HEADER
+     The on-screen editor uses min-h-screen + flex flex-col + flex-1
+     and the canvas container uses `flex items-center justify-center
+     p-8` which vertically-centers + adds 32px padding. None of that
+     should survive in print. :has() walks up the tree from the
+     header so each ancestor — main, the editor column, the canvas
+     container — becomes a normal block box with no padding/centering.
+     ───────────────────────────────────────────────────────────── */
+  :has(.print-header) {
+    display: block !important;
+    flex: none !important;
+    flex-grow: 0 !important;
+    flex-shrink: 0 !important;
+    grid-template-columns: none !important;
+    grid-template-rows: none !important;
+    gap: 0 !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    height: auto !important;
+    max-width: none !important;
+    width: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+  }
+
+  /* Direct parent of .print-header (the containerRef div with
+     `flex items-center justify-center p-8`). Higher specificity
+     than the generic :has() above so it always wins, even against
+     Tailwind utilities applied via @apply. */
+  *:has(> .print-header) {
+    display: block !important;
+    flex: none !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  /* Belt-and-braces fallback (browsers without :has(), and high
+     specificity Tailwind utilities) */
+  main,
+  .min-h-screen,
+  .h-screen,
+  .min-h-full,
+  .h-full {
+    display: block !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    flex: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  /* ── Hide all on-screen chrome, reveal print-only nodes ── */
   .no-print,
   .print-bg-hide {
     display: none !important;
   }
 
-  /* Show the print-only header */
-  .print-header-only {
+  .print-only {
     display: block !important;
   }
 
-  /* Reset page to clean white, force color printing */
-  * {
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
+  /* ─────────────────────────────────────────────────────────────
+     3. PROFESSIONAL PRINT HEADER — Section 1 (Top)
+     Compact ~18mm tall (≈ 6% of A4 → well under the 15-20% budget).
+     position: relative + no min-height/flex-grow → never pushes
+     content down. page-break-after: avoid keeps it glued to the
+     first question. max-height clamps it at 20% of A4 (~59mm) as
+     a hard upper bound, no matter what content lands inside.
+     ───────────────────────────────────────────────────────────── */
+  .print-header {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    max-height: 20vh !important;
+    height: auto !important;
+    flex: none !important;
+    flex-grow: 0 !important;
+    margin: 0 0 3mm 0 !important;
+    padding: 0 0 2mm 0 !important;
+    border-bottom: 1.25px solid #091e42 !important;
+    font-family: "Inter", system-ui, sans-serif;
+    color: #091e42 !important;
+    background: #ffffff !important;
+    overflow: hidden !important;
+    page-break-after: avoid !important;
+    page-break-inside: avoid !important;
+    break-after: avoid !important;
+    break-inside: avoid !important;
   }
 
-  body {
-    background: white !important;
+  .print-header__brand-row {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 0 2mm 0 !important;
   }
 
-  /* Ensure the worksheet image prints */
-  .printing-model-answer img {
+  .print-header__brand {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .print-header__logo-mark {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 30px !important;
+    height: 30px !important;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #ed3b91 0%, #08b8fb 100%);
+    color: #fff !important;
+    font-weight: 900;
+    font-size: 17px;
+    line-height: 1;
+    letter-spacing: -0.5px;
+  }
+
+  .print-header__brand-text {
+    display: flex !important;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .print-header__brand-name {
+    font-size: 11px;
+    font-weight: 500;
+    color: #091e42 !important;
+    letter-spacing: -0.2px;
+  }
+  .print-header__brand-name strong {
+    font-weight: 800;
+  }
+
+  .print-header__school-name {
+    font-size: 9px;
+    font-weight: 600;
+    color: #64748b !important;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    min-height: 11px;
+  }
+
+  .print-header__mode-badge {
+    display: inline-block !important;
+    padding: 3px 10px !important;
+    border-radius: 999px;
+    font-size: 9px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    border: 1.25px solid;
+    line-height: 1.2;
+  }
+  .print-header__mode-badge.is-student {
+    color: #08b8fb !important;
+    border-color: #08b8fb;
+    background: rgba(8, 184, 251, 0.08);
+  }
+  .print-header__mode-badge.is-key {
+    color: #16a34a !important;
+    border-color: #16a34a;
+    background: rgba(22, 163, 74, 0.08);
+  }
+
+  .print-header__title {
+    font-size: 15px !important;
+    font-weight: 800;
+    color: #091e42 !important;
+    margin: 0 0 2mm 0 !important;
+    letter-spacing: -0.3px;
+    line-height: 1.2;
+  }
+
+  .print-header__fields {
+    display: flex !important;
+    align-items: flex-end;
+    gap: 14px;
+  }
+
+  .print-header__field {
+    flex: 1 1 auto;
+    display: flex !important;
+    align-items: flex-end;
+    gap: 5px;
+  }
+  .print-header__field.is-short {
+    flex: 0 1 24%;
+  }
+
+  .print-header__field-label {
+    font-size: 9px;
+    font-weight: 700;
+    color: #475569 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  .print-header__field-line {
+    flex: 1 1 auto;
+    height: 1px;
+    background: #091e42;
+    margin-bottom: 2px;
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+     4. CANVAS WRAP + IMAGE — fit on page 1 alongside the header
+     ROOT CAUSE OF "QUESTIONS ON PAGE 2":
+       The canvas image has a natural ~A4 aspect ratio, so at
+       width:100% it is already taller than a single A4 page.
+       Even when the header is small, the image alone overflows
+       page 1 and the browser pushes the entire image to page 2.
+     FIX:
+       Constrain the IMAGE max-height to (page height − header −
+       footer − safety) so the browser scales it down to fit
+       beside the header. The image is then horizontally centered
+       via margin:auto if it shrinks.
+       100vh inside @media print = the @page content height.
+     ───────────────────────────────────────────────────────────── */
+  .print-canvas-wrap {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: center !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    page-break-before: avoid !important;
+    page-break-inside: avoid !important;
+    break-before: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Element directly after .print-header — no top spacing, no break */
+  .print-header + *,
+  .print-header + .print-canvas-wrap {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    page-break-before: avoid !important;
+    break-before: avoid !important;
+  }
+
+  .print-canvas-wrap > img {
+    position: static !important;
+    display: block !important;
+    margin: 0 auto !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: 100% !important;
+    /* (page content height) − (header ≈ 21mm) − (footer reserve ≈ 6mm) */
+    max-height: calc(100vh - 27mm) !important;
+    object-fit: contain !important;
+  }
+
+  img {
     max-width: 100% !important;
     height: auto !important;
     display: block !important;
   }
 
-  /* Remove glass panel shadows/blur for clean output */
-  .printing-model-answer .glass-panel {
-    background: white !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    border: none !important;
-    box-shadow: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    border-radius: 0 !important;
-  }
-
-  /* Root container: no overflow clipping */
-  .printing-model-answer {
-    overflow: visible !important;
-    min-height: auto !important;
-  }
-
-  /* Worksheet image container: fill the page */
-  .printing-model-answer main {
-    padding: 0 !important;
-    overflow: visible !important;
-    flex: none !important;
-  }
-
-  /* Remove rounded corners and shadow from worksheet card */
-  .printing-model-answer main > div {
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    padding: 0 !important;
-    max-width: 100% !important;
-    overflow: visible !important;
-  }
-
-  /* Inner worksheet wrapper */
-  .printing-model-answer main .shadow-2xl {
-    box-shadow: none !important;
-  }
-
-  /* Ensure SVG lines print with color */
   svg line {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
 
-  /* Hide anchor dot hit-box, keep visible dot small */
-  .printing-model-answer .z-30[style*="70px"] {
+  /* ─────────────────────────────────────────────────────────────
+     5. FIX OVERLAPPING T/F TILES — flow naturally instead of
+     overlaying the canvas image.
+     The on-screen tf-tile is an absolutely positioned button with
+     height: 100% + flex layout. During print we strip the absolute
+     positioning so the button becomes a normal inline-block that
+     sits in the document flow and never overlaps siblings.
+     ───────────────────────────────────────────────────────────── */
+  .tf-tile,
+  .tf-tile-true,
+  .tf-tile-false {
+    position: static !important;
+    display: inline-block !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 2px 6px 2px 0 !important;
+    padding: 4px 12px !important;
+    border: 1px solid #091e42 !important;
+    border-radius: 6px !important;
+    background: #ffffff !important;
+    color: #091e42 !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    vertical-align: middle !important;
+  }
+  .tf-tile > span {
+    display: inline !important;
+    width: auto !important;
+    height: auto !important;
+    background: transparent !important;
+    margin: 0 4px 0 0 !important;
+    padding: 0 !important;
+  }
+  .tf-tile svg {
+    width: 10px !important;
+    height: 10px !important;
+    vertical-align: middle !important;
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+     6. PAGE-BREAK PROTECTION on every "card-like" container
+     Prevents a single question from being split across two pages.
+     ───────────────────────────────────────────────────────────── */
+  .question-card,
+  .interactive-overlay,
+  .glass-panel,
+  .print-canvas-wrap,
+  .print-canvas-wrap > div {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+     7. PROFESSIONAL PRINT FOOTER — Section 3 (Bottom)
+     position: fixed → repeats on every printed page in browser
+     print engines. The @page margin-bottom (1.4cm) reserves the
+     space so the footer never overlaps the question content.
+     The actual page counter "Page X of Y" comes from the @page
+     @bottom-right margin box defined at the top of @media print.
+     ───────────────────────────────────────────────────────────── */
+  .print-footer {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: 1cm !important;
+    padding: 2mm 6mm !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8mm !important;
+    border-top: 0.75px solid #cbd5e1 !important;
+    background: #ffffff !important;
+    font-family: "Inter", system-ui, sans-serif !important;
+    font-size: 9px !important;
+    color: #64748b !important;
+    text-align: center !important;
+    z-index: 9999 !important;
+    box-shadow: none !important;
+  }
+  .print-footer__brand {
+    color: #091e42 !important;
+    font-weight: 500;
+    letter-spacing: -0.1px;
+  }
+  .print-footer__brand strong {
+    font-weight: 800;
+  }
+  .print-footer__sep {
+    color: #cbd5e1 !important;
+    margin: 0 4px;
+  }
+  .print-footer__school {
+    color: #64748b !important;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    font-weight: 600;
+    font-size: 8px;
+  }
+  .print-footer__page {
+    color: #64748b !important;
+    font-weight: 600;
+  }
+
+  /* ── Shrink anchor dots so they don't dominate the print ── */
+  .z-30[style*="70px"],
+  .z-30[style*="24px"] {
     width: 14px !important;
     height: 14px !important;
   }
 
-  /* Hide interactive overlays that shouldn't print */
-  .printing-model-answer .animate-pulse {
+  /* ── Hide editor noise ── */
+  input[type="number"][title*="Points"] {
+    display: none !important;
+  }
+  .animate-pulse {
     animation: none !important;
   }
 
-  /* Page setup */
-  @page {
-    margin: 10mm;
+  /* ─────────────────────────────────────────────────────────────
+     8. NEUTRALIZE INTERACTIVE-OVERLAY CHROME DURING PRINT
+     The canvas image already renders every question, option,
+     check box, and dotted line. The React overlays on top exist
+     ONLY for click/keyboard interactivity and should be invisible
+     in print so they don't double-up borders, dashed lines, or
+     blue tints over the canvas.
+     ───────────────────────────────────────────────────────────── */
+
+  /* Strip every decorative border / background / shadow on overlay
+     descendants of the canvas wrap. We use border-color:transparent
+     instead of border:none so layout (flex/center) stays intact. */
+  .print-canvas-wrap div,
+  .print-canvas-wrap button {
+    border-color: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+
+  /* Fill-in-the-blank input: no border anywhere — the canvas already
+     draws the dotted underline. The input text remains visible so
+     answer-key mode still shows the correct answer. */
+  .print-canvas-wrap input[type="text"],
+  .print-canvas-wrap .fill-input-field,
+  .print-canvas-wrap .fill-input-field.fill-suggested,
+  .fill-suggested {
+    border: none !important;
+    border-bottom: none !important;
+    background: transparent !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Default text input rule (kept for non-canvas inputs) */
+  input[type="text"] {
+    color: #000 !important;
+    background: transparent !important;
+  }
+
+  .tf-pair,
+  .tf-hidden-trigger {
+    display: none !important;
+  }
+
+  .printing-model-answer .tf-pair {
+    display: inline-flex !important;
+  }
+  .printing-model-answer input[type="text"] {
+    color: #08b8fb !important;
+    border-color: #08b8fb !important;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   HTML PRINT MODE — Word-style A4 pagination for AI / manual
+   worksheets. Activated by `.html-print-mode` on the root wrapper.
+   The flowing HTML version replaces the single-image canvas so the
+   browser can naturally break content across pages.
+   ═══════════════════════════════════════════════════════════════ */
+.print-html-worksheet {
+  display: none;
+}
+
+@media print {
+  /* NOTE: @page rules for HTML print mode are NOT defined here. They
+     are injected via a JS-rendered <style> tag in App.tsx (only when
+     useHtmlPrintMode is true) so they don't override the canvas-mode
+     @page rules (which need tight margins for the worksheet image).
+     The class-scoped rules below are safe to keep in this file. */
+
+  /* ── Hide the canvas-based print elements when the HTML print
+        worksheet is in use. Higher specificity wins over the
+        :has(.print-header) override above. ── */
+  .html-print-mode main,
+  .html-print-mode .print-canvas-wrap,
+  .html-print-mode .print-header.print-only,
+  .html-print-mode .print-footer.print-only {
+    display: none !important;
+  }
+
+  /* Body / wrapper must grow vertically — no clamps, no overflow
+     hidden — so the question list can flow across pages. */
+  .html-print-mode,
+  .html-print-mode html,
+  .html-print-mode body,
+  .html-print-mode #root {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  /* ── The HTML print worksheet container ──
+        15mm internal padding gives content "breathing room" so text,
+        the logo, and "[1 mark]" badges never touch the page border. */
+  .html-print-mode .print-html-worksheet {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 15mm !important;
+    background: #ffffff !important;
+    color: #091e42 !important;
+    font-family: "Inter", "Segoe UI", system-ui, sans-serif !important;
+    font-size: 12pt !important;
+    line-height: 1.5 !important;
+  }
+
+  /* ── Continuous page border ──
+        position: fixed → repeats on every printed page in the print
+        engine, just like .print-footer. Sits at the edges of the
+        @page content area (inside the @page margin), drawing a clean
+        thin black frame that wraps the entire A4 body on every page.
+        The mini-header (top) and page-number footer live OUTSIDE this
+        border in the @page margin boxes. */
+  .html-print-mode .print-html-page-border {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    border: 1.25pt solid #091e42 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* ── Full first-page header ── */
+  .html-print-mode .print-html-header {
+    display: block !important;
+    margin: 0 0 8mm 0 !important;
+    padding: 0 0 4mm 0 !important;
+    border-bottom: 1pt solid #091e42 !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  .html-print-mode .print-html-header__top {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 0 4mm 0 !important;
+  }
+
+  .html-print-mode .print-html-header__brand {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .html-print-mode .print-html-header__logo {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #ed3b91 0%, #08b8fb 100%);
+    color: #ffffff !important;
+    font-weight: 900;
+    font-size: 18pt;
+    line-height: 1;
+  }
+
+  .html-print-mode .print-html-header__brand-text {
+    display: flex !important;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .html-print-mode .print-html-header__brand-name {
+    font-size: 11pt;
+    font-weight: 500;
+    color: #091e42 !important;
+  }
+  .html-print-mode .print-html-header__brand-name strong {
+    font-weight: 800;
+  }
+
+  .html-print-mode .print-html-header__school {
+    font-size: 8pt;
+    font-weight: 600;
+    color: #64748b !important;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .html-print-mode .print-html-header__badge {
+    display: inline-block !important;
+    padding: 4px 12px !important;
+    border-radius: 999px;
+    font-size: 8pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    border: 1pt solid;
+    line-height: 1.2;
+  }
+  .html-print-mode .print-html-header__badge.is-student {
+    color: #08b8fb !important;
+    border-color: #08b8fb !important;
+    background: rgba(8, 184, 251, 0.08) !important;
+  }
+  .html-print-mode .print-html-header__badge.is-key {
+    color: #16a34a !important;
+    border-color: #16a34a !important;
+    background: rgba(22, 163, 74, 0.08) !important;
+  }
+
+  .html-print-mode .print-html-header__title {
+    font-size: 18pt !important;
+    font-weight: 800 !important;
+    color: #091e42 !important;
+    margin: 0 0 4mm 0 !important;
+    letter-spacing: -0.3px;
+    line-height: 1.2;
+  }
+
+  .html-print-mode .print-html-header__fields {
+    display: flex !important;
+    align-items: flex-end;
+    gap: 16px;
+  }
+
+  .html-print-mode .print-html-header__field {
+    flex: 1 1 auto;
+    display: flex !important;
+    align-items: flex-end;
+    gap: 6px;
+  }
+  .html-print-mode .print-html-header__field.is-short {
+    flex: 0 1 24%;
+  }
+
+  .html-print-mode .print-html-header__field-label {
+    font-size: 9pt;
+    font-weight: 700;
+    color: #475569 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  .html-print-mode .print-html-header__field-line {
+    flex: 1 1 auto;
+    height: 1px;
+    background: #091e42;
+    margin-bottom: 3px;
+  }
+
+  /* ── Question list ── */
+  .html-print-mode .print-html-questions {
+    display: block !important;
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .html-print-mode .print-html-question {
+    display: block !important;
+    margin: 0 0 25px 0 !important;
+    padding: 0 !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    color: #091e42 !important;
+  }
+
+  .html-print-mode .print-html-question__head {
+    display: flex !important;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0 0 8px 0 !important;
+  }
+
+  .html-print-mode .print-html-question__num {
+    flex: 0 0 auto;
+    font-weight: 700;
+    font-size: 12pt;
+    color: #091e42 !important;
+    min-width: 22px;
+  }
+
+  .html-print-mode .print-html-question__text {
+    flex: 1 1 auto;
+    font-size: 12pt;
+    font-weight: 500;
+    color: #091e42 !important;
+    line-height: 1.5;
+  }
+
+  .html-print-mode .print-html-question__marks {
+    flex: 0 0 auto;
+    font-size: 9pt;
+    font-weight: 600;
+    color: #64748b !important;
+    white-space: nowrap;
+    margin-left: 8px;
+    padding-top: 2px;
+  }
+
+  /* Fill-in-the-blank — solid black underline (no blue dotted line) */
+  .html-print-mode .print-html-answer {
+    margin: 4px 0 0 30px !important;
+    min-height: 14pt;
+  }
+
+  .html-print-mode .print-html-answer__line {
+    display: inline-block !important;
+    width: 70%;
+    min-width: 200px;
+    height: 0;
+    border-bottom: 1pt solid #091e42 !important;
+    vertical-align: bottom;
+  }
+
+  .html-print-mode .print-html-answer__text {
+    display: inline-block !important;
+    color: #08b8fb !important;
+    font-weight: 700;
+    font-style: italic;
+    border-bottom: 1pt solid #08b8fb !important;
+    padding: 0 4px 1px 4px;
+  }
+
+  /* Multiple choice — two-column option grid */
+  .html-print-mode .print-html-options {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 24px;
+    row-gap: 6px;
+    list-style: none !important;
+    margin: 4px 0 0 30px !important;
+    padding: 0 !important;
+  }
+
+  .html-print-mode .print-html-option {
+    display: flex !important;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 11pt;
+    color: #091e42 !important;
+  }
+
+  .html-print-mode .print-html-option__bullet {
+    flex: 0 0 auto;
+    font-size: 12pt;
+    line-height: 1.2;
+    color: #091e42 !important;
+  }
+
+  .html-print-mode .print-html-option.is-correct .print-html-option__bullet,
+  .html-print-mode .print-html-option.is-correct .print-html-option__text {
+    color: #16a34a !important;
+    font-weight: 700;
+  }
+
+  /* True / False — inline checkboxes */
+  .html-print-mode .print-html-tf {
+    display: flex !important;
+    gap: 32px;
+    margin: 4px 0 0 30px !important;
+    font-size: 11pt;
+  }
+
+  .html-print-mode .print-html-tf__opt {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+    color: #091e42 !important;
+  }
+
+  .html-print-mode .print-html-tf__opt.is-correct {
+    color: #16a34a !important;
+    font-weight: 700;
+  }
+
+  .html-print-mode .print-html-tf__box {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    border: 1pt solid #091e42 !important;
+    font-size: 10pt;
+    line-height: 1;
+    color: #16a34a !important;
+    font-weight: 800;
+  }
+
+  .html-print-mode .print-html-tf__opt.is-correct .print-html-tf__box {
+    border-color: #16a34a !important;
+  }
+
+  /* Matching — two-column table */
+  .html-print-mode .print-html-match {
+    width: calc(100% - 30px) !important;
+    margin: 4px 0 0 30px !important;
+    border-collapse: collapse !important;
+    font-size: 11pt;
+  }
+
+  .html-print-mode .print-html-match__cell {
+    border: 1pt solid #091e42 !important;
+    padding: 6px 10px !important;
+    color: #091e42 !important;
+    width: 50%;
+    vertical-align: middle;
+  }
+
+  .html-print-mode .print-html-match__answers {
+    margin: 6px 0 0 30px !important;
+    font-size: 10pt;
+    color: #16a34a !important;
+    font-weight: 600;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════
+     SMART LAYOUT PRINT — 75/25 split with sidebar answer key.
+     Activated only when `.smart-layout-print` is on the root wrapper.
+     The class is applied alongside `.html-print-mode` so all the
+     base HTML print styles still apply; the rules below specialise
+     each question row into a 2-column grid (question | indexed
+     answer) with a continuous vertical separator down the page.
+     ═══════════════════════════════════════════════════════════════ */
+
+  /* Each question becomes a grid row: 75% question, 25% answer cell.
+     Margin between rows is 0 so the per-row border-left on the
+     answer cell visually merges into one continuous line. Internal
+     padding-bottom on each cell provides the breathing room that
+     would normally come from margin. */
+  .smart-layout-print.html-print-mode .print-html-question,
+  .html-print-mode.smart-layout-print .print-html-question {
+    display: grid !important;
+    grid-template-columns: 75% 25% !important;
+    column-gap: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .smart-layout-print.html-print-mode .print-html-question__main,
+  .html-print-mode.smart-layout-print .print-html-question__main {
+    display: block !important;
+    padding: 0 10mm 18px 0 !important;
+    min-width: 0 !important;
+  }
+
+  /* The right-hand answer cell. The left border is what creates the
+     continuous vertical separator across the entire page (and across
+     pages, since each question on a new page repeats the border). */
+  .smart-layout-print.html-print-mode .print-html-question__answer-cell,
+  .html-print-mode.smart-layout-print .print-html-question__answer-cell {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+    padding: 0 0 18px 10px !important;
+    border-left: 1pt solid #091e42 !important;
+    font-size: 11pt !important;
+    line-height: 1.4 !important;
+    color: #091e42 !important;
+    min-width: 0 !important;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  .smart-layout-print.html-print-mode .print-html-question__answer-num,
+  .html-print-mode.smart-layout-print .print-html-question__answer-num {
+    flex: 0 0 auto;
+    font-weight: 800;
+    color: #091e42 !important;
+    min-width: 18px;
+  }
+
+  .smart-layout-print.html-print-mode .print-html-question__answer-val,
+  .html-print-mode.smart-layout-print .print-html-question__answer-val {
+    flex: 1 1 auto;
+    font-weight: 600;
+    color: #091e42 !important;
+  }
+
+  /* The header sits above the questions and is full-width on page 1.
+     Push it slightly inward on the right so its bottom border doesn't
+     visually clash with the start of the vertical separator below. */
+  .smart-layout-print.html-print-mode .print-html-header,
+  .html-print-mode.smart-layout-print .print-html-header {
+    margin: 0 0 6mm 0 !important;
+  }
+
+  /* Tighten option / TF / fill-in-the-blank widths inside the
+     narrower question column so they don't overflow. */
+  .smart-layout-print.html-print-mode .print-html-options,
+  .html-print-mode.smart-layout-print .print-html-options {
+    grid-template-columns: 1fr 1fr !important;
+    column-gap: 12px !important;
+  }
+
+  .smart-layout-print.html-print-mode .print-html-answer__line,
+  .html-print-mode.smart-layout-print .print-html-answer__line {
+    width: 80% !important;
+    min-width: 120px !important;
+  }
+
+  .smart-layout-print.html-print-mode .print-html-match,
+  .html-print-mode.smart-layout-print .print-html-match {
+    width: calc(100% - 30px) !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MULTI-PAGE PDF PRINT
+   Activated by `.printing-all-pages` on the root wrapper. Renders
+   one A4 section per cached PDF page so a multi-page upload prints
+   every page (not just the active one) with edits, highlights and
+   matching overlays preserved per page.
+   ═══════════════════════════════════════════════════════════════ */
+@media print {
+  /* When the multi-page block is active, hide the on-screen editor
+     entirely so only the multi-page print render is visible. */
+  .printing-all-pages .print-canvas-wrap,
+  .printing-all-pages .print-header.print-only,
+  .printing-all-pages .print-footer.print-only {
+    display: none !important;
+  }
+
+  /* Tight A4 page so each <section> can grow into its own sheet. */
+  .printing-all-pages.html-print-mode .print-html-worksheet,
+  .printing-all-pages .print-pdf-multipage {
+    /* Multi-page block always wins over single-page block when
+       both are renderable (PDF + AI). */
+  }
+
+  /* Override the default @page footer for the multi-page path so
+     the per-section footer (printed inside the page body) carries
+     the page numbers instead of the @page margin box. */
+  .printing-all-pages {
+    /* @page rules can't be re-declared inside :has(), but the
+       existing @page footer is harmless — it sits in the margin
+       box, the per-page __footer renders inside the page body. */
+  }
+
+  .print-pdf-multipage {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #091e42 !important;
+    font-family: "Inter", system-ui, -apple-system, sans-serif !important;
+  }
+
+  /* Each PDF page → its own A4 sheet. page-break-after: always
+     forces the next sibling onto a new page; the last child gets a
+     :last-child override so the print engine doesn't emit a blank
+     trailing page. */
+  .print-pdf-page {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    min-height: calc(297mm - 24mm) !important;
+    box-sizing: border-box !important;
+    padding: 6mm 6mm 12mm 6mm !important;
+    margin: 0 !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    overflow: hidden !important;
+  }
+  .print-pdf-page:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  /* Continuous A4 black border, drawn per page via an absolutely
+     positioned element so it scales with the section. position:
+     fixed would collapse onto a single page; absolute inside each
+     page-section gives a clean frame on every sheet. */
+  .print-pdf-page__border {
+    position: absolute !important;
+    top: 4mm !important;
+    left: 4mm !important;
+    right: 4mm !important;
+    bottom: 8mm !important;
+    border: 1.25pt solid #091e42 !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+  }
+
+  /* ── Full first-page header ── */
+  .print-pdf-page__header {
+    position: relative !important;
+    z-index: 2 !important;
+    display: block !important;
+    margin: 4mm 6mm 6mm 6mm !important;
+    padding: 0 0 4mm 0 !important;
+    border-bottom: 1pt solid #091e42 !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  .print-pdf-page__brand-row {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 0 4mm 0 !important;
+  }
+
+  .print-pdf-page__brand {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .print-pdf-page__logo {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #ed3b91 0%, #08b8fb 100%) !important;
+    color: #ffffff !important;
+    font-weight: 900;
+    font-size: 16pt;
+    line-height: 1;
+  }
+  .print-pdf-page__logo.is-mini {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    font-size: 10pt;
+  }
+
+  .print-pdf-page__brand-text {
+    display: flex !important;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .print-pdf-page__brand-name {
+    font-size: 11pt;
+    font-weight: 500;
+    color: #091e42 !important;
+  }
+  .print-pdf-page__brand-name strong {
+    font-weight: 800;
+  }
+
+  .print-pdf-page__school {
+    font-size: 8pt;
+    font-weight: 600;
+    color: #64748b !important;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .print-pdf-page__badge {
+    display: inline-block !important;
+    padding: 4px 12px !important;
+    border-radius: 999px;
+    font-size: 8pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    border: 1pt solid;
+    line-height: 1.2;
+  }
+  .print-pdf-page__badge.is-student {
+    color: #08b8fb !important;
+    border-color: #08b8fb !important;
+    background: rgba(8, 184, 251, 0.08) !important;
+  }
+  .print-pdf-page__badge.is-key {
+    color: #16a34a !important;
+    border-color: #16a34a !important;
+    background: rgba(22, 163, 74, 0.08) !important;
+  }
+
+  .print-pdf-page__title {
+    font-size: 17pt !important;
+    font-weight: 800 !important;
+    color: #091e42 !important;
+    margin: 0 0 4mm 0 !important;
+    letter-spacing: -0.3px;
+    line-height: 1.2;
+  }
+
+  .print-pdf-page__fields {
+    display: flex !important;
+    align-items: flex-end;
+    gap: 16px;
+  }
+
+  .print-pdf-page__field {
+    flex: 1 1 auto;
+    display: flex !important;
+    align-items: flex-end;
+    gap: 6px;
+  }
+  .print-pdf-page__field.is-short {
+    flex: 0 1 24%;
+  }
+
+  .print-pdf-page__field-label {
+    font-size: 9pt;
+    font-weight: 700;
+    color: #475569 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  .print-pdf-page__field-line {
+    flex: 1 1 auto;
+    height: 1px;
+    background: #091e42 !important;
+    margin-bottom: 3px;
+  }
+
+  /* ── Mini-header for page 2+ ── */
+  .print-pdf-page__mini-header {
+    position: relative !important;
+    z-index: 2 !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 4mm 6mm 4mm 6mm !important;
+    padding: 0 0 2mm 0 !important;
+    border-bottom: 0.5pt solid #cbd5e1 !important;
+    font-size: 9pt;
+    color: #64748b !important;
+  }
+  .print-pdf-page__mini-brand {
+    display: flex !important;
+    align-items: center;
+    gap: 6px;
+  }
+  .print-pdf-page__mini-brand-name {
+    font-weight: 700;
+    color: #091e42 !important;
+  }
+  .print-pdf-page__mini-title {
+    font-weight: 600;
+    color: #091e42 !important;
+    flex: 1 1 auto;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* ── Page canvas — image + overlay ── */
+  .print-pdf-page__canvas {
+    position: relative !important;
+    z-index: 1 !important;
+    display: block !important;
+    margin: 0 6mm !important;
+    width: calc(100% - 12mm) !important;
+    background: #ffffff !important;
+  }
+
+  .print-pdf-page__image {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    pointer-events: none !important;
+  }
+
+  .print-pdf-page__overlay {
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+  }
+
+  .print-pdf-page__match-svg {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    pointer-events: none !important;
+    overflow: visible !important;
+  }
+
+  .print-pdf-page__anchor {
+    position: absolute !important;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #08b8fb !important;
+    border: 1.5px solid #ffffff !important;
+    transform: translate(-50%, -50%);
+    pointer-events: none !important;
+  }
+
+  /* ── Per-page footer (inside the page body, above the border) ── */
+  .print-pdf-page__footer {
+    position: absolute !important;
+    z-index: 2 !important;
+    left: 6mm !important;
+    right: 6mm !important;
+    bottom: 9mm !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 8pt;
+    font-weight: 600;
+    color: #64748b !important;
+  }
+
+  /* When the multi-page PDF print is active, the AI worksheet block
+     should not also render — they're mutually exclusive. */
+  .printing-all-pages .print-html-worksheet {
+    display: none !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PRINT MODE TOGGLES — print-mode-blank vs print-mode-answers
+   ───────────────────────────────────────────────────────────────
+   Two root classes drive the visual difference between the
+   teacher's two print actions and the student's two print
+   actions. Both share the same .print-pdf-multipage layout, so
+   only the answer-coloring + sidebar visibility need to flip:
+
+     .print-mode-blank   → "Print Worksheet"  (no highlights,
+                           no answer sidebar, blank inputs)
+     .print-mode-answers → "Print with Answers" / "Answer Key"
+                           (correct answers visible, sidebar
+                           rendered when smart-layout is on)
+
+   Both modes also force "no-print" UI chrome out of the way
+   so the printout never carries Save buttons, badges, etc.
+   ═══════════════════════════════════════════════════════════════ */
+@media print {
+  /* ── Universal chrome guard ──
+     Anything explicitly tagged .no-print disappears regardless
+     of which print mode is active. This catches Save icons,
+     mode badges, status pills, etc. */
+  .print-mode-blank .no-print,
+  .print-mode-answers .no-print {
+    display: none !important;
+  }
+
+  /* ── BLANK PRINT MODE ──
+     Hide every blue/green/red answer highlight so the printout
+     looks like a fresh worksheet ready to be filled in. */
+  .print-mode-blank .fill-input-field {
+    color: transparent !important;
+    border-bottom-color: #091e42 !important;
+  }
+  .print-mode-blank input[type="text"],
+  .print-mode-blank textarea {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+  }
+  .print-mode-blank .answer-highlight,
+  .print-mode-blank .answer-sidebar,
+  .print-mode-blank .smart-answer-sidebar,
+  .print-mode-blank [data-answer-highlight] {
+    display: none !important;
+  }
+  /* Strip "AI Generated" badges if any slipped through. */
+  .print-mode-blank .ai-generated-badge,
+  .print-mode-blank [data-ai-generated] {
+    display: none !important;
+  }
+
+  /* ── ANSWERS PRINT MODE ──
+     Make sure the correct-answer styling is force-visible even
+     if a parent rule tries to hide it on screen. */
+  .print-mode-answers .answer-highlight,
+  .print-mode-answers .answer-sidebar,
+  .print-mode-answers .smart-answer-sidebar,
+  .print-mode-answers [data-answer-highlight] {
+    display: block !important;
+  }
+
+  /* ── Hide on-screen worksheet wrap whenever a student print
+     job is in flight, so only the .print-pdf-multipage block
+     is visible on the printed page. */
+  .printing-all-pages.print-mode-blank main,
+  .printing-all-pages.print-mode-answers main,
+  .printing-all-pages.print-mode-blank header.no-print,
+  .printing-all-pages.print-mode-answers header.no-print,
+  .printing-all-pages.print-mode-blank footer.no-print,
+  .printing-all-pages.print-mode-answers footer.no-print {
+    display: none !important;
+  }
+}
+

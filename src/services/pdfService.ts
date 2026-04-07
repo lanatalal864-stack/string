@@ -79,3 +79,33 @@ export async function getPdfPageCount(file: File): Promise<number> {
   const pdf = await loadingTask.promise;
   return pdf.numPages;
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   PDF TEXT EXTRACTION — extract raw text from all pages
+   ═══════════════════════════════════════════════════════════════ */
+
+export async function extractTextFromPdf(
+  file: File,
+  onProgress?: (pct: number) => void
+): Promise<string> {
+  const arrayBuffer = await file.arrayBuffer();
+  const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
+  const pdf = await loadingTask.promise;
+  const totalPages = pdf.numPages;
+  const pageTexts: string[] = [];
+
+  for (let i = 1; i <= totalPages; i++) {
+    const page = await pdf.getPage(i);
+    const content = await page.getTextContent();
+    // content.items contains text spans with `str` property
+    const pageText = content.items
+      .map((item: any) => item.str)
+      .join(' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (pageText) pageTexts.push(pageText);
+    onProgress?.(Math.round((i / totalPages) * 100));
+  }
+
+  return pageTexts.join('\n\n');
+}
