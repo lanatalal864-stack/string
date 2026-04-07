@@ -890,21 +890,21 @@
   .html-print-mode .print-html-header__brand {
     display: flex !important;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
   }
 
   .html-print-mode .print-html-header__logo {
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
-    background: linear-gradient(135deg, #ed3b91 0%, #08b8fb 100%);
-    color: #ffffff !important;
-    font-weight: 900;
-    font-size: 18pt;
-    line-height: 1;
+    display: inline-block !important;
+    width: auto !important;
+    height: 56px !important;
+    max-width: 130px !important;
+    object-fit: contain !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    -webkit-user-drag: none;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
   .html-print-mode .print-html-header__brand-text {
@@ -914,9 +914,10 @@
   }
 
   .html-print-mode .print-html-header__brand-name {
-    font-size: 11pt;
+    font-size: 13pt;
     font-weight: 500;
     color: #091e42 !important;
+    line-height: 1.15;
   }
   .html-print-mode .print-html-header__brand-name strong {
     font-weight: 800;
@@ -1297,14 +1298,21 @@
   /* Each PDF page → its own A4 sheet. page-break-after: always
      forces the next sibling onto a new page; the last child gets a
      :last-child override so the print engine doesn't emit a blank
-     trailing page. */
+     trailing page.
+     NOTE: top padding kept tight (3mm) so the header sits flush
+     against the page edge — every mm here pushes the questions
+     further down. */
   .print-pdf-page {
     display: block !important;
     position: relative !important;
     width: 100% !important;
-    min-height: calc(297mm - 24mm) !important;
+    /* Full A4 height because the StudentView print path injects
+       @page { margin: 0 } to suppress browser URL/timestamp headers.
+       Internal padding below provides the visual breathing room. */
+    min-height: 297mm !important;
+    height: 297mm !important;
     box-sizing: border-box !important;
-    padding: 6mm 6mm 12mm 6mm !important;
+    padding: 8mm 10mm 14mm 10mm !important;
     margin: 0 !important;
     page-break-after: always !important;
     break-after: page !important;
@@ -1323,22 +1331,26 @@
      page-section gives a clean frame on every sheet. */
   .print-pdf-page__border {
     position: absolute !important;
-    top: 4mm !important;
-    left: 4mm !important;
-    right: 4mm !important;
-    bottom: 8mm !important;
+    top: 5mm !important;
+    left: 6mm !important;
+    right: 6mm !important;
+    bottom: 10mm !important;
     border: 1.25pt solid #091e42 !important;
     pointer-events: none !important;
     z-index: 0 !important;
   }
 
-  /* ── Full first-page header ── */
+  /* ── Full first-page header ──
+     Compressed to maximize content space on page 1. The header
+     sits flush against the page top with only 1mm of bottom
+     margin so the canvas (with the questions) starts immediately
+     under the Name/Class/Date line. */
   .print-pdf-page__header {
     position: relative !important;
     z-index: 2 !important;
     display: block !important;
-    margin: 4mm 6mm 6mm 6mm !important;
-    padding: 0 0 4mm 0 !important;
+    margin: 1mm 6mm 1mm 6mm !important;
+    padding: 0 0 2mm 0 !important;
     border-bottom: 1pt solid #091e42 !important;
     page-break-after: avoid !important;
     break-after: avoid !important;
@@ -1348,33 +1360,32 @@
     display: flex !important;
     align-items: center;
     justify-content: space-between;
-    margin: 0 0 4mm 0 !important;
+    margin: 0 0 2mm 0 !important;
   }
 
   .print-pdf-page__brand {
     display: flex !important;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
   }
 
   .print-pdf-page__logo {
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 7px;
-    background: linear-gradient(135deg, #ed3b91 0%, #08b8fb 100%) !important;
-    color: #ffffff !important;
-    font-weight: 900;
-    font-size: 16pt;
-    line-height: 1;
+    display: inline-block !important;
+    width: auto !important;
+    height: 56px !important;
+    max-width: 130px !important;
+    object-fit: contain !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    -webkit-user-drag: none;
+    /* Ensure print engines don't downsample / flatten the logo. */
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
   .print-pdf-page__logo.is-mini {
-    width: 18px;
-    height: 18px;
-    border-radius: 4px;
-    font-size: 10pt;
+    height: 28px !important;
+    max-width: 70px !important;
   }
 
   .print-pdf-page__brand-text {
@@ -1384,9 +1395,10 @@
   }
 
   .print-pdf-page__brand-name {
-    font-size: 11pt;
+    font-size: 13pt;
     font-weight: 500;
     color: #091e42 !important;
+    line-height: 1.15;
   }
   .print-pdf-page__brand-name strong {
     font-weight: 800;
@@ -1423,12 +1435,12 @@
   }
 
   .print-pdf-page__title {
-    font-size: 17pt !important;
+    font-size: 16pt !important;
     font-weight: 800 !important;
     color: #091e42 !important;
-    margin: 0 0 4mm 0 !important;
+    margin: 0 0 2mm 0 !important;
     letter-spacing: -0.3px;
-    line-height: 1.2;
+    line-height: 1.15;
   }
 
   .print-pdf-page__fields {
@@ -1439,7 +1451,8 @@
 
   .print-pdf-page__field {
     flex: 1 1 auto;
-    display: flex !important;
+    display: inline-flex !important;
+    flex-direction: row !important;
     align-items: flex-end;
     gap: 6px;
   }
@@ -1448,22 +1461,37 @@
   }
 
   .print-pdf-page__field-label {
+    display: inline-block !important;
     font-size: 9pt;
     font-weight: 700;
     color: #475569 !important;
     text-transform: uppercase;
     letter-spacing: 0.5px;
     white-space: nowrap;
+    line-height: 1.2;
   }
 
   .print-pdf-page__field-line {
     flex: 1 1 auto;
-    height: 1px;
-    background: #091e42 !important;
-    margin-bottom: 3px;
+    width: auto;
+    min-height: 4mm;
+    display: inline-flex !important;
+    align-items: flex-end;
+    border-bottom: 1pt solid #091e42 !important;
+    background: transparent !important;
+    padding: 0 0 1px 8px;
+    margin: 0;
+    font-size: 10pt;
+    font-weight: 600;
+    color: #091e42 !important;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
   }
 
-  /* ── Mini-header for page 2+ ── */
+  /* ── Mini-header for page 2+ ──
+     Same tight-flow rule as the full header: 1mm bottom margin
+     keeps the canvas snug. */
   .print-pdf-page__mini-header {
     position: relative !important;
     z-index: 2 !important;
@@ -1471,8 +1499,8 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    margin: 4mm 6mm 4mm 6mm !important;
-    padding: 0 0 2mm 0 !important;
+    margin: 1mm 6mm 1mm 6mm !important;
+    padding: 0 0 1.5mm 0 !important;
     border-bottom: 0.5pt solid #cbd5e1 !important;
     font-size: 9pt;
     color: #64748b !important;
@@ -1496,22 +1524,31 @@
     white-space: nowrap;
   }
 
-  /* ── Page canvas — image + overlay ── */
+  /* ── Page canvas — image + overlay ──
+     Margin-top is explicit 0 so the canvas snaps directly under
+     the header border. No top padding either — every mm here
+     would be wasted white space. */
   .print-pdf-page__canvas {
     position: relative !important;
     z-index: 1 !important;
     display: block !important;
     margin: 0 6mm !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
     width: calc(100% - 12mm) !important;
     background: #ffffff !important;
   }
 
+  /* Image flows from the TOP of the canvas (not vertically centered).
+     Without object-position: top, object-fit: contain would center
+     the image vertically and create empty bands above the questions. */
   .print-pdf-page__image {
     display: block !important;
     width: 100% !important;
     height: auto !important;
     max-height: 100% !important;
     object-fit: contain !important;
+    object-position: top center !important;
     pointer-events: none !important;
   }
 
@@ -1614,6 +1651,51 @@
     display: none !important;
   }
 
+  /* ── HARD GUARANTEE: blank student print never leaks answers.
+     Defense-in-depth — even if a future change accidentally renders
+     student-typed input or model-answer indicators into the print
+     container, these rules nuke them. */
+
+  /* Kill any matching-line SVG that landed in the print render. */
+  .print-mode-blank .print-pdf-page__match-svg,
+  .print-mode-blank .student-match-svg,
+  .print-mode-blank .model-match-svg {
+    display: none !important;
+  }
+
+  /* Kill all student-typed text and model-answer text inside the
+     print container. The element wrappers stay visible so the
+     dotted line / outline still prints. */
+  .print-mode-blank .student-answer-text,
+  .print-mode-blank [data-student-answer],
+  .print-mode-blank [data-model-answer],
+  .print-mode-blank [data-correct-answer] {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    background: transparent !important;
+  }
+
+  /* Kill check marks, correct/incorrect circles, and score chips
+     that might be inside the print container. */
+  .print-mode-blank .answer-check,
+  .print-mode-blank .answer-cross,
+  .print-mode-blank .answer-correct,
+  .print-mode-blank .answer-incorrect,
+  .print-mode-blank .answer-score-chip {
+    display: none !important;
+  }
+
+  /* Inside the multi-page print container, force every fill-in input
+     to render as a clean dotted line and strip any answer fill. */
+  .print-mode-blank .print-pdf-page__overlay input,
+  .print-mode-blank .print-pdf-page__overlay textarea {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1.5px dotted #091e42 !important;
+  }
+
   /* ── ANSWERS PRINT MODE ──
      Make sure the correct-answer styling is force-visible even
      if a parent rule tries to hide it on screen. */
@@ -1633,6 +1715,25 @@
   .printing-all-pages.print-mode-answers header.no-print,
   .printing-all-pages.print-mode-blank footer.no-print,
   .printing-all-pages.print-mode-answers footer.no-print {
+    display: none !important;
+  }
+
+  /* ── Nuclear hide: blast every direct child of the printing root
+     except the multi-page print block. This catches floating
+     buttons, toasts, modals, dropdowns and any other UI element
+     that wasn't explicitly tagged .no-print. The print-only
+     .print-pdf-multipage block remains visible. */
+  .printing-all-pages > *:not(.print-pdf-multipage):not(style):not(script) {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  /* Also hide any leftover absolutely-positioned chrome (FABs,
+     toasts, tooltips, portals) that might be siblings of the
+     print container deeper in the tree. */
+  .printing-all-pages .fixed:not(.print-pdf-multipage):not(.print-pdf-multipage *),
+  .printing-all-pages [class*="z-[100]"]:not(.print-pdf-multipage):not(.print-pdf-multipage *),
+  .printing-all-pages [class*="z-50"]:not(.print-pdf-multipage):not(.print-pdf-multipage *) {
     display: none !important;
   }
 }

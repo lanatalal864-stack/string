@@ -1032,10 +1032,13 @@ export default function StudentView({ shareCode }: StudentViewProps) {
 
       {/* Header */}
       <header className="relative z-50 glass-panel m-4 rounded-2xl p-4 flex items-center justify-between no-print">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-string-pink rounded-xl flex items-center justify-center shadow-lg shadow-string-pink/30">
-            <Sparkles className="text-white w-6 h-6" />
-          </div>
+        <div className="flex items-center gap-3 group">
+          <img
+            src="/string-logo.png"
+            alt="String Education logo"
+            className="h-12 w-auto max-w-[120px] object-contain select-none transition-transform duration-200 group-hover:scale-[1.04]"
+            draggable={false}
+          />
           <div>
             <h1 className="text-xl font-bold tracking-tight text-string-navy">String Education</h1>
             <p className="text-xs text-string-navy/60 font-medium uppercase tracking-widest">{worksheetName}</p>
@@ -1080,7 +1083,7 @@ export default function StudentView({ shareCode }: StudentViewProps) {
           <button onClick={handleReset} className="p-2 rounded-full bg-white/50 text-string-navy hover:bg-white transition-colors" title="Reset Answers">
             <RotateCcw className="w-5 h-5" />
           </button>
-          {showResults && hasAnyMatching && (
+          {showResults && hasAnyMatching && printAnswersAllowed && (
             <button
               onClick={() => setShowCorrectAnswer(prev => !prev)}
               className={`flex items-center gap-2 py-2 px-4 rounded-xl font-bold text-sm transition-all duration-300
@@ -1285,7 +1288,7 @@ export default function StudentView({ shareCode }: StudentViewProps) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.5, y: 20 }}
             onClick={handleSubmit}
-            className="fixed bottom-8 right-8 z-[100] bg-string-pink text-white font-bold px-7 py-3.5 rounded-2xl shadow-[0_8px_24px_rgba(237,59,145,0.35)] hover:shadow-[0_12px_32px_rgba(237,59,145,0.45)] hover:-translate-y-0.5 active:translate-y-0 active:shadow-lg transition-all duration-200 flex items-center gap-2.5 text-sm"
+            className="fixed bottom-8 right-8 z-[100] bg-string-pink text-white font-bold px-7 py-3.5 rounded-2xl shadow-[0_8px_24px_rgba(237,59,145,0.35)] hover:shadow-[0_12px_32px_rgba(237,59,145,0.45)] hover:-translate-y-0.5 active:translate-y-0 active:shadow-lg transition-all duration-200 flex items-center gap-2.5 text-sm no-print"
           >
             <CheckCircle2 className="w-5 h-5" />
             <span>Finish</span>
@@ -1342,13 +1345,26 @@ export default function StudentView({ shareCode }: StudentViewProps) {
                   </motion.div>
                 )}
                 <button
-                  onClick={handlePrintModelAnswer}
+                  onClick={handlePrintBlank}
                   className="flex items-center gap-2 py-2 px-4 rounded-xl font-bold text-sm bg-white/50 text-string-navy hover:bg-white transition-all"
-                  title="Print Model Answer / طباعة نموذج الإجابة"
+                  title="Print Worksheet / طباعة الورقة"
                 >
                   <Printer className="w-4 h-4" />
-                  <span>Model Answer</span>
+                  <span>Print Worksheet</span>
                 </button>
+                {/* Model Answer print is gated on the teacher's permission flag.
+                    If the teacher has not enabled "Show Correct Answers" for
+                    this link, the student never sees this button. */}
+                {printAnswersAllowed && (
+                  <button
+                    onClick={handlePrintModelAnswer}
+                    className="flex items-center gap-2 py-2 px-4 rounded-xl font-bold text-sm bg-string-blue/10 text-string-blue hover:bg-string-blue/15 transition-all"
+                    title="Print Model Answer / طباعة نموذج الإجابة"
+                  >
+                    <Printer className="w-4 h-4" />
+                    <span>Model Answer</span>
+                  </button>
+                )}
                 <button onClick={handleReset} className="string-button-secondary flex items-center gap-2 py-2 px-4 text-sm">
                   <RotateCcw className="w-4 h-4" />
                   <span>Try Again</span>
@@ -1369,6 +1385,23 @@ export default function StudentView({ shareCode }: StudentViewProps) {
           .print-pdf-multipage block in App.tsx so the same CSS rules
           (page borders, headers, footers) apply automatically.
           ═══════════════════════════════════════════════════════════ */}
+      {/* Strip the browser's built-in print URL/timestamp/page-counter
+          headers by zeroing the @page margin while a student print is
+          in flight. The page border, mini-header and per-page footer
+          all live INSIDE .print-pdf-page so this is safe. */}
+      {isPrintingMultiPage && (
+        <style>{`
+          @media print {
+            @page {
+              size: A4 portrait;
+              margin: 0 !important;
+            }
+            @page :first { margin: 0 !important; }
+            html, body { margin: 0 !important; padding: 0 !important; }
+          }
+        `}</style>
+      )}
+
       {isPrintingMultiPage && pages.length > 0 && (
         <div className="print-pdf-multipage print-only" aria-hidden="true">
           {pages.map((page: StudentPage) => {
@@ -1385,7 +1418,12 @@ export default function StudentView({ shareCode }: StudentViewProps) {
                   <header className="print-pdf-page__header">
                     <div className="print-pdf-page__brand-row">
                       <div className="print-pdf-page__brand">
-                        <span className="print-pdf-page__logo">S</span>
+                        <img
+                          src="/string-logo.png"
+                          alt="String Education"
+                          className="print-pdf-page__logo"
+                          draggable={false}
+                        />
                         <div className="print-pdf-page__brand-text">
                           <span className="print-pdf-page__brand-name">
                             String <strong>Education</strong>
@@ -1421,7 +1459,12 @@ export default function StudentView({ shareCode }: StudentViewProps) {
                 ) : (
                   <div className="print-pdf-page__mini-header">
                     <div className="print-pdf-page__mini-brand">
-                      <span className="print-pdf-page__logo is-mini">S</span>
+                      <img
+                        src="/string-logo.png"
+                        alt="String Education"
+                        className="print-pdf-page__logo is-mini"
+                        draggable={false}
+                      />
                       <span className="print-pdf-page__mini-brand-name">
                         String Education
                       </span>

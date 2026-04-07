@@ -3434,7 +3434,12 @@ export default function App() {
           <header className="print-html-header">
             <div className="print-html-header__top">
               <div className="print-html-header__brand">
-                <span className="print-html-header__logo">S</span>
+                <img
+                  src="/string-logo.png"
+                  alt="String Education"
+                  className="print-html-header__logo"
+                  draggable={false}
+                />
                 <div className="print-html-header__brand-text">
                   <span className="print-html-header__brand-name">
                     String <strong>Education</strong>
@@ -3623,6 +3628,23 @@ export default function App() {
         </div>
       )}
 
+      {/* Strip the browser's built-in print URL/timestamp/title headers
+          by zeroing the @page margin while a multi-page print is in
+          flight. The page border, mini-header and per-page footer all
+          live INSIDE .print-pdf-page so this is safe. */}
+      {printingAllPages && (
+        <style>{`
+          @media print {
+            @page {
+              size: A4 portrait;
+              margin: 0 !important;
+            }
+            @page :first { margin: 0 !important; }
+            html, body { margin: 0 !important; padding: 0 !important; }
+          }
+        `}</style>
+      )}
+
       {/* ═══════════════════════════════════════════════════════════
           MULTI-PAGE PDF PRINT — one A4 section per cached page.
           Renders only when the user prints a multi-page PDF (Student
@@ -3658,7 +3680,12 @@ export default function App() {
                   <header className="print-pdf-page__header">
                     <div className="print-pdf-page__brand-row">
                       <div className="print-pdf-page__brand">
-                        <span className="print-pdf-page__logo">S</span>
+                        <img
+                          src="/string-logo.png"
+                          alt="String Education"
+                          className="print-pdf-page__logo"
+                          draggable={false}
+                        />
                         <div className="print-pdf-page__brand-text">
                           <span className="print-pdf-page__brand-name">
                             String <strong>Education</strong>
@@ -3707,9 +3734,12 @@ export default function App() {
                 ) : (
                   <div className="print-pdf-page__mini-header">
                     <div className="print-pdf-page__mini-brand">
-                      <span className="print-pdf-page__logo is-mini">
-                        S
-                      </span>
+                      <img
+                        src="/string-logo.png"
+                        alt="String Education"
+                        className="print-pdf-page__logo is-mini"
+                        draggable={false}
+                      />
                       <span className="print-pdf-page__mini-brand-name">
                         String Education
                       </span>
@@ -3808,9 +3838,12 @@ export default function App() {
       <div className="sticky top-0 z-[9999] px-4 pt-4 pb-2 no-print">
       <header className="bg-white/95 backdrop-blur-xl border border-white/40 shadow-[0_2px_16px_rgba(9,30,66,0.10)] rounded-2xl px-5 py-3.5 flex items-center justify-between">
         <div className="flex items-center gap-3.5 cursor-pointer group" onClick={() => setView('landing')}>
-          <div className="w-10 h-10 bg-string-pink rounded-xl flex items-center justify-center shadow-lg shadow-string-pink/25 group-hover:shadow-string-pink/40 transition-shadow">
-            <Sparkles className="text-white w-5 h-5" />
-          </div>
+          <img
+            src="/string-logo.png"
+            alt="String Education logo"
+            className="h-11 w-auto max-w-[110px] object-contain select-none transition-transform duration-200 group-hover:scale-[1.04]"
+            draggable={false}
+          />
           <div>
             <h1 className="text-lg font-extrabold tracking-tight text-string-navy leading-tight">String Education</h1>
             <p className="text-[10px] text-string-navy/40 font-semibold uppercase tracking-[0.15em]">The Friendly OS</p>
